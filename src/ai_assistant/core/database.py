@@ -265,3 +265,13 @@ def get_session_messages(conn: sqlite3.Connection, session_id: int) -> list[dict
         (session_id,),
     )
     return [dict(row) for row in cursor.fetchall()]
+
+
+def get_active_session(conn: sqlite3.Connection) -> dict | None:
+    """При старте GUI проверить незакрытую сессию."""
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, project_id, started_at FROM sessions LIMIT 1")
+    row = cursor.fetchone()
+    if row is None:
+        return None
+    return dict(row)
