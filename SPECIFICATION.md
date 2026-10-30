@@ -37,7 +37,7 @@
 - **1.4** — `add_project`, `add_task`. ✅
 - **1.5** — `delete_project`, `delete_task` с `rowcount`. ✅
 - **1.6** — таблица `completed_tasks_log`. ✅
-- **1.7** — таблица `project_context` (ТЗ, описание). 🆕
+- **1.7** — таблица `project_context` (ТЗ, описание). ✅
 - **1.8** — таблица `ideas`. ✅
 - **1.9** — `add_idea`, `get_ideas`, `get_projects`. ✅
 
@@ -45,10 +45,7 @@
 
 ### 📁 ЭТАП 2: Умный сканер (`desktop_ui/scanner.py`) ✅
 
-- **2.1** — `load_gitignore_rules`. ✅
-- **2.2** — `collect_all_ignores`, `compile_ignore_spec`. ✅
-- **2.3** — `build_project_tree` (`os.walk` с фильтрацией). ✅
-- **2.4** — `format_tree_to_string` (дерево со значками). ✅
+- **2.1–2.4** — `pathspec`, `os.walk`, дерево со значками. ✅
 
 ---
 
@@ -72,12 +69,12 @@
 
 ---
 
-### 📁 ЭТАП 5: Git-трекер (`desktop_ui/task_manager.py`) ✅
+### 📁 ЭТАП 5: Git-трекер (`desktop_ui/task_manager.py`) ✅ (кроме 5.4)
 
 - **5.1** — `get_git_status`. ✅
 - **5.2** — `get_current_branch`. ✅
 - **5.3** — `can_close_task`. ✅
-- **5.4** — отчёт за смену. ⏸️ **Отложен** до Этапа 7 (сессии).
+- **5.4** — отчёт за смену. ⏸️ **Отложен** до завершения Этапа 8 (сессии и рефлексия).
 
 ---
 
@@ -93,43 +90,18 @@
 
 ### 📁 ЭТАП 7: Сессии и чат (`core/database.py`, `core/session_manager.py`) ✅
 
-#### 7.1: Таблица `sessions` ✅
-- Поля: `id`, `project_id`, `started_at`.
-- Одна активная строка. Закрытие — удаление строки.
-- `FOREIGN KEY` с `CASCADE`.
-
-#### 7.2: Таблица `session_messages` ✅
-- Поля: `id`, `session_id`, `original_content`, `processed_content`, `created_at`.
-- `original_content` — твой текст (NOT NULL).
-- `processed_content` — summary от ИИ (nullable, заполнится после классификации).
-- Без `role` (только твои сообщения).
-
-#### 7.3: `start_session(conn, project_id) -> int` ✅
-- Удалить старую сессию.
-- Вставить новую.
-- Вернуть `session_id`.
-
-#### 7.4: `end_session(conn) -> bool` ✅
-- `DELETE FROM sessions`.
-- Вернуть `rowcount > 0`.
-
-#### 7.5: `add_session_message(conn, session_id, original_content) -> int` ✅
-- `INSERT` в `session_messages`.
-- Вернуть `message_id`.
-
-#### 7.6: `update_processed_content(conn, message_id, processed_content) -> bool` ✅
-- `UPDATE session_messages SET processed_content = ? WHERE id = ?`.
-
-#### 7.7: `get_session_messages(conn, session_id) -> list[dict]` ✅
-- `SELECT` все сообщения сессии.
-
-#### 7.8: `get_active_session(conn) -> dict | None` ✅
-- `SELECT ... LIMIT 1`.
-- Вернуть `dict` или `None`.
+- **7.1** — таблица `sessions` (`id`, `project_id`, `started_at`). ✅
+- **7.2** — таблица `session_messages` (`id`, `session_id`, `original_content`, `processed_content`, `created_at`). ✅
+- **7.3** — `start_session(conn, project_id) -> int`. ✅
+- **7.4** — `end_session(conn) -> bool`. ✅
+- **7.5** — `add_session_message(conn, session_id, original_content) -> int`. ✅
+- **7.6** — `update_processed_content(conn, message_id, processed_content) -> bool`. ✅
+- **7.7** — `get_session_messages(conn, session_id) -> list[dict]`. ✅
+- **7.8** — `get_active_session(conn) -> dict | None`. ✅
 
 ---
 
-### 📁 ЭТАП 8: Рефлексия и оценка знаний (`core/reflection.py`) 👈 следующий
+### 📁 ЭТАП 8: Рефлексия и оценка знаний (`core/reflection.py`) 👈 **СЛЕДУЮЩИЙ**
 
 #### 8.1: Классификация на лету
 - После ответа ИИ — второй запрос на классификацию.
@@ -185,9 +157,7 @@
 
 ---
 
-### 📁 ЭТАП 10: Веб-чат с контекстом (`core/web_chat.py`) 🆕
-
-> Расширение веб-моста. Доступно с телефона.
+### 📁 ЭТАП 10: Веб-чат с контекстом (`core/web_chat.py`)
 
 - **10.1** — эндпоинт чата с привязкой к проекту.
 - **10.2** — сборка контекста для ИИ: ТЗ + описание.
@@ -207,3 +177,11 @@
 - **11.4** — бэкап БД через Git.
 
 ---
+
+## ⏳ ЧТО НУЖНО ДОДЕЛАТЬ (ТЕКУЩИЕ ЗАДАЧИ)
+
+1.  **Этап 8 (Рефлексия)** — полностью. Это следующий шаг.
+2.  **Этап 5.4 (Отчёт за смену)** — вернуться после Этапа 8, так как он зависит от логики сессий.
+3.  **Этап 9 (GUI)** — интерфейс на CustomTkinter.
+4.  **Этап 10 (Веб-чат)** — чат с контекстом на телефоне.
+5.  **Этап 11 (Финал)** — Docker, README, тесты, бэкап.
