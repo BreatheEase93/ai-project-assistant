@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .ai_tasks.json
-.env.vscode/
+.env
+.vscode/
 .continue/
 .env.backup
